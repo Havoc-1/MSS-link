@@ -4,7 +4,6 @@ An Arma 3 companion addon that lets a spotter send wind direction and **Wind Spe
 
 ## Requirements
 
-- Arma 3 **2.16 or later**
 - [CBA_A3](https://steamcommunity.com/sharedfiles/filedetails/?id=450814997)
 - [ACE3](https://steamcommunity.com/sharedfiles/filedetails/?id=463939057)
 - [Modern Sniper Systems](https://steamcommunity.com/sharedfiles/filedetails/?id=3564392635)
