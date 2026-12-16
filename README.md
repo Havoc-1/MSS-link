@@ -18,10 +18,10 @@ An Arma 3 companion addon that lets a spotter send wind direction and **Wind Spe
 
 ## How to use
 
-1. **Shooter** — Open the phone with the MSS **Open Smartphone** binding or **ACE Self-Interaction → Equipment → Open MSS Smartphone**. Select **☰ → Wind Sharing**, choose the spotter, and press **Link**.
-2. **Spotter** — Close the drawer to use the stock wind dial. Set the direction and **Wind 1**, then press **Send Wind** in the bottom-right corner. The shooter's client acknowledges the reading and both players get feedback via hint and sound (if enabled).
-3. **Shooter** — Press your range key. The MSS solver uses the shared direction and Wind 1 for that range. The drawer shows the last accepted reading in your configured units.
-4. **Either player** — Press **Unlink** in the drawer to clear the pair and discard any held reading.
+1. **Shooter** - Open the phone with the MSS **Open Smartphone** binding or **ACE Self-Interaction → Equipment → Open MSS Smartphone**. Select **☰ → Wind Sharing**, choose the spotter, and press **Link**.
+2. **Spotter** - Close the drawer to use the stock wind dial. Set the direction and **Wind 1**, then press **Send Wind** in the bottom-right corner. The shooter's client acknowledges the reading and both players get feedback via hint and sound (if enabled).
+3. **Shooter** - Press your range key. The MSS solver uses the shared direction and Wind 1 for that range. The drawer shows the last accepted reading in your configured units.
+4. **Either player** - Press **Unlink** in the drawer to clear the pair and discard any held reading.
 
 A send beyond **20 m** pauses the link. The spotter gets **Out of Range - Unable to send data**. The shooter returns to manual wind and sees **Spotter out of Range** when the server option is enabled. Move within range and press **Send Wind** again to deliver the held reading. Once that reading is acknowledged, the next press sends the spotter's current settings.
 
