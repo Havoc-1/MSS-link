@@ -34,24 +34,6 @@ Open **Addon Options → MSS Smartphone Wind Sharing**. Both options default to 
 | **Show spotter out-of-range hint** | Server | Shows the shooter's out-of-range text. The cutoff and spotter warning still apply when disabled. |
 | **Play notice sounds** | Client | Plays wind-sharing notice sounds for that player. Phone button clicks still play. |
 
-
-## How it works
-
-```text
-SHOOTER CLIENT                                    SPOTTER CLIENT
-Choose spotter           -- offer / proof ------> Verify and reserve pair
-Confirm link             <-- challenge / linked -- Confirm pair
-Check range, accept wind <-- reading / cut ------ Snapshot bearing and Wind 1
-Acknowledge or reject    -- accepted / range ---> Clear or hold snapshot
-Range with shared wind                            Retry from Send Wind
-```
-
-Both clients keep their own link state. [Peer events](addons/smartphone/functions/fn_peerEvent.sqf) use `CBA_fnc_targetEvent` to address the paired player. The game server relays those messages through CBA. The companion registers no server-side wind handler.
-
-1. **Pair** — [Request Link](addons/smartphone/functions/fn_requestLink.sqf) starts the handshake. [The peer event handler](addons/smartphone/functions/fn_clientEvent.sqf) checks eligibility, pairing tokens, and send attempt numbers. Each client reserves one slot.
-2. **Send and receive** — [Send Wind](addons/smartphone/functions/fn_send.sqf) holds a snapshot of the compass bearing and Wind 1. Both clients check the 20 m limit. The shooter stores an accepted sample locally and the spotter clears the held sample after acknowledgement.
-3. **Range and clean up** — [The solver wrapper](addons/smartphone/functions/fn_solution.sqf) converts the bearing to the shooter's wind clock and calls the original MSS solver. New pairs start with manual wind. Unlinking, death, disconnect, unit or side changes, and loss of the phone clear the pairing.
-
 ## Troubleshooting
 
 | What you see | What to check |
